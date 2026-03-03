@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sanika's Blog App</title>
+    <style>
+        /* ---- Global Styles ---- */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #fff0f5; /* light pink background */
+            color: #333;
+            transition: background 0.5s ease;
+        }
+
+        /* ---- Sidebar ---- */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 200px;
+            height: 100%;
+            background-color: #ff69b4; /* hot pink */
+            padding-top: 20px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            transition: width 0.3s ease;
+        }
+
+        .sidebar:hover {
+            width: 220px;
+        }
+
+        .sidebar h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .sidebar a:hover {
+            background-color: #ff1493; /* deeper pink */
+            border-radius: 4px;
+        }
+
+        /* ---- Main content ---- */
+        .main-content {
+            margin-left: 200px;
+            padding: 20px;
+            transition: margin-left 0.3s ease;
+        }
+
+        .sidebar:hover + .main-content {
+            margin-left: 220px;
+        }
+
+        h1 {
+            color: #c71585; /* medium violet red */
+        }
+
+        h2 {
+            color: #ff1493; 
+            margin-top: 40px;
+        }
+
+        /* ---- Blog posts ---- */
+        .post {
+            background-color: #ffe4f0; /* pale pink */
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #ff69b4;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .post h3 {
+            margin: 0 0 10px 0;
+            color: #ff1493;
+        }
+
+        .post p {
+            margin: 0;
+        }
+
+        /* ---- Button for new posts ---- */
+        .new-post-btn {
+            display: inline-block;
+            background-color: #ff69b4;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .new-post-btn:hover {
+            background-color: #ff1493;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Sanika's Blog</h2>
+        <a href="/">Home</a>
+        <a href="/new">Create Post</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content">
+        <h1>Welcome to Sanika's Blog App 🚀</h1>
+        <p>Here you can view your blog posts, create new posts, and manage content.</p>
+
+        <a class="new-post-btn" href="/new">+ Create New Post</a>
+
+        <h2>All Posts</h2>
+        <div th:each="post : ${posts}" class="post">
+            <h3 th:text="${post.title}">Post Title</h3>
+            <p th:text="${post.content}">Post Content</p>
+        </div>
+    </div>
+</body>
+</html>
