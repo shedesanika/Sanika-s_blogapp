@@ -2,46 +2,105 @@ package com.sanika.blogapp;
 
 import com.sanika.blogapp.model.Post;
 import com.sanika.blogapp.repository.PostRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDate;
+import java.util.List;
 
 @Controller
 public class BlogController {
 
-    private final PostRepository postRepository;
+    @Autowired
+    private PostRepository postRepository;
 
-    public BlogController(PostRepository postRepository) {
-        this.postRepository = postRepository;
-    }
-
-    // Home page → displays some posts or welcome
+    // HOME PAGE
     @GetMapping("/")
-    public String home(Model model) {
-        model.addAttribute("posts", postRepository.findAll());
-        return "index"; // Thymeleaf template: index.html
+    public String home() {
+        return "index";
     }
 
-    // All Posts page
-    @GetMapping("/all-posts")  // Changed from /posts to /all-posts to avoid conflict
-    public String allPosts(Model model) {
-        model.addAttribute("posts", postRepository.findAll());
-        return "posts"; // Thymeleaf template: posts.html
+    // SHOW ALL BLOGS
+    @GetMapping("/blogs")
+    public String blogs(Model model) {
+
+        List<Post> posts = postRepository.findAll();
+
+        model.addAttribute("posts", posts);
+
+        return "blogs";
     }
 
-    // Create Post page
-    @GetMapping("/create-post") // Changed to avoid conflict
-    public String createPostForm(Model model) {
+    // CREATE BLOG PAGE
+    @GetMapping("/create")
+    public String createForm(Model model) {
+
         model.addAttribute("post", new Post());
-        return "create"; // Thymeleaf template: create.html
+
+        return "create";
     }
 
-    // Handle form submission
-    @PostMapping("/create-post") // Must match GET form URL
-    public String createPostSubmit(@ModelAttribute Post post) {
+    // SAVE BLOG
+    @PostMapping("/save")
+    public String savePost(@ModelAttribute Post post) {
+
+        post.setPublishDate(LocalDate.now());
+
         postRepository.save(post);
-        return "redirect:/all-posts"; // Redirect to All Posts after creation
+
+        return "redirect:/blogs";
     }
+
+    // VIEW SINGLE BLOG
+    @GetMapping("/blog/{id}")
+    public String viewBlog(@PathVariable Long id, Model model) {
+
+        Post post = postRepository.findById(id).orElse(null);
+
+        model.addAttribute("post", post);
+
+        return "blog-view";
+    }
+
+    // SAVED POSTS PAGE
+    @GetMapping("/saved")
+    public String saved() {
+        return "saved";
+    }
+
+    // COMMUNITY PAGE
+    @GetMapping("/community")
+    public String community() {
+        return "community";
+    }
+
+    // EXPLORE PAGE
+    @GetMapping("/explore")
+    public String explore() {
+        return "explore";
+    }
+
+    // LOGIN PAGE
+    @GetMapping("/login")
+    public String loginPage() {
+        return "login";
+    }
+
+    // SIGNUP PAGE
+    @GetMapping("/signup")
+    public String signupPage() {
+        return "signup";
+    }
+
+    @GetMapping("/profile")
+public String profile() {
+    return "profile";
+}
+
+@GetMapping("/settings")
+public String settings() {
+    return "settings";
+}
 }

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>Explore | DevOps Hub</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+background:#0f172a;
+font-family:Arial;
+margin:0;
+color:white;
+}
+
+/* CONTAINER */
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:40px;
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+h2{
+color:#38bdf8;
+}
+
+/* SEARCH BAR */
+
+.search{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.1);
+border-radius:8px;
+padding:10px 15px;
+color:white;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+/* ARTICLE CARD */
+
+.card{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.1);
+border-radius:14px;
+padding:25px;
+backdrop-filter:blur(10px);
+transition:0.3s;
+cursor:pointer;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 15px 30px rgba(0,0,0,0.4);
+background:rgba(255,255,255,0.08);
+}
+
+/* TAG */
+
+.tag{
+display:inline-block;
+background:#1e293b;
+color:#38bdf8;
+padding:5px 10px;
+border-radius:6px;
+font-size:12px;
+margin-bottom:10px;
+}
+
+/* ARTICLE TITLE */
+
+.card h3{
+margin-top:10px;
+}
+
+/* META INFO */
+
+.meta{
+margin-top:10px;
+font-size:13px;
+color:#cbd5f5;
+}
+
+/* ICON */
+
+.icon{
+font-size:25px;
+color:#38bdf8;
+margin-bottom:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<h2>Explore DevOps Articles</h2>
+
+<input class="search" placeholder="Search articles...">
+
+</div>
+
+<div class="grid">
+
+<!-- ARTICLE -->
+
+<div class="card">
+
+<div class="icon">
+<i class="fa-brands fa-docker"></i>
+</div>
+
+<span class="tag">Docker</span>
+
+<h3>Docker Best Practices for Production</h3>
+
+<p>Learn how to optimize Docker containers for scalability and security.</p>
+
+<div class="meta">
+<i class="fa-solid fa-user"></i> Alex • 5 min read
+</div>
+
+</div>
+
+<!-- ARTICLE -->
+
+<div class="card">
+
+<div class="icon">
+<i class="fa-solid fa-cloud"></i>
+</div>
+
+<span class="tag">AWS</span>
+
+<h3>Deploying Apps with AWS EC2</h3>
+
+<p>A beginner-friendly guide to deploying your applications on AWS.</p>
+
+<div class="meta">
+<i class="fa-solid fa-user"></i> Maria • 6 min read
+</div>
+
+</div>
+
+<!-- ARTICLE -->
+
+<div class="card">
+
+<div class="icon">
+<i class="fa-solid fa-gears"></i>
+</div>
+
+<span class="tag">CI/CD</span>
+
+<h3>Building a CI/CD Pipeline with Jenkins</h3>
+
+<p>Automate testing and deployment using Jenkins pipelines.</p>
+
+<div class="meta">
+<i class="fa-solid fa-user"></i> David • 7 min read
+</div>
+
+</div>
+
+<!-- ARTICLE -->
+
+<div class="card">
+
+<div class="icon">
+<i class="fa-solid fa-database"></i>
+</div>
+
+<span class="tag">Kubernetes</span>
+
+<h3>Kubernetes Scaling Strategies</h3>
+
+<p>Understand how Kubernetes scales microservices efficiently.</p>
+
+<div class="meta">
+<i class="fa-solid fa-user"></i> Sarah • 8 min read
+</div>
+
+</div>
+
+<!-- ARTICLE -->
+
+<div class="card">
+
+<div class="icon">
+<i class="fa-brands fa-github"></i>
+</div>
+
+<span class="tag">GitHub</span>
+
+<h3>GitHub Actions Automation</h3>
+
+<p>Create automated workflows using GitHub Actions.</p>
+
+<div class="meta">
+<i class="fa-solid fa-user"></i> John • 4 min read
+</div>
+
+</div>
+
+<!-- ARTICLE -->
+
+<div class="card">
+
+<div class="icon">
+<i class="fa-solid fa-network-wired"></i>
+</div>
+
+<span class="tag">DevOps</span>
+
+<h3>Top DevOps Tools in 2026</h3>
+
+<p>A curated list of tools every DevOps engineer should know.</p>
+
+<div class="meta">
+<i class="fa-solid fa-user"></i> Emma • 6 min read
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

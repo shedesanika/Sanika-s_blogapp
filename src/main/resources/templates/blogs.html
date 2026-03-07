@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Blogs</title>
+<style>
+
+body{font-family:Arial;background:#f4f7fb;margin:0}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:30px;
+}
+
+.blog{
+background:white;
+padding:20px;
+border-radius:8px;
+margin-bottom:20px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+a{
+text-decoration:none;
+color:#1b263b;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>All Blog Posts</h1>
+
+<div th:each="post : ${posts}" class="blog">
+
+<h2 th:text="${post.title}"></h2>
+
+<p th:text="${post.content.substring(0,100)} + '...'"></p>
+
+<a th:href="@{'/blog/' + ${post.id}}">Read More</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

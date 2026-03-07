@@ -1,139 +1,467 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Sanika's Blog App</title>
-    <style>
-        /* ---- Global Styles ---- */
-        body {
-            font-family: 'Arial', sans-serif;
-            margin: 0;
-            padding: 0;
-            background: #fff0f5; /* light pink background */
-            color: #333;
-            transition: background 0.5s ease;
-        }
 
-        /* ---- Sidebar ---- */
-        .sidebar {
-            position: fixed;
-            left: 0;
-            top: 0;
-            width: 200px;
-            height: 100%;
-            background-color: #ff69b4; /* hot pink */
-            padding-top: 20px;
-            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
-            transition: width 0.3s ease;
-        }
+<meta charset="UTF-8">
+<title>DevOps Hub</title>
 
-        .sidebar:hover {
-            width: 220px;
-        }
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-        .sidebar h2 {
-            color: white;
-            text-align: center;
-            margin-bottom: 30px;
-        }
+<style>
 
-        .sidebar a {
-            display: block;
-            color: white;
-            padding: 12px 20px;
-            text-decoration: none;
-            transition: background 0.3s ease;
-        }
+body{
+font-family:Arial;
+margin:0;
+background:#0f172a;
+color:white;
+}
 
-        .sidebar a:hover {
-            background-color: #ff1493; /* deeper pink */
-            border-radius: 4px;
-        }
+/* NAVBAR */
 
-        /* ---- Main content ---- */
-        .main-content {
-            margin-left: 200px;
-            padding: 20px;
-            transition: margin-left 0.3s ease;
-        }
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:#020617;
+border-bottom:1px solid #1e293b;
+}
 
-        .sidebar:hover + .main-content {
-            margin-left: 220px;
-        }
+.logo{
+font-size:20px;
+font-weight:bold;
+cursor:pointer;
+}
 
-        h1 {
-            color: #c71585; /* medium violet red */
-        }
+.logo i{
+margin-right:8px;
+color:#38bdf8;
+}
 
-        h2 {
-            color: #ff1493; 
-            margin-top: 40px;
-        }
+.nav-right a{
+color:white;
+margin-left:20px;
+text-decoration:none;
+padding:8px 15px;
+border-radius:6px;
+}
 
-        /* ---- Blog posts ---- */
-        .post {
-            background-color: #ffe4f0; /* pale pink */
-            padding: 15px 20px;
-            margin-bottom: 20px;
-            border-left: 5px solid #ff69b4;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
 
-        .post:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
 
-        .post h3 {
-            margin: 0 0 10px 0;
-            color: #ff1493;
-        }
+/* SIDEBAR */
 
-        .post p {
-            margin: 0;
-        }
+.sidebar{
+position:fixed;
+left:-260px;
+top:0;
+width:260px;
+height:100%;
+background:#020617;
+transition:0.3s;
+padding-top:20px;
+z-index:1000;
+}
 
-        /* ---- Button for new posts ---- */
-        .new-post-btn {
-            display: inline-block;
-            background-color: #ff69b4;
-            color: white;
-            padding: 10px 18px;
-            border-radius: 5px;
-            text-decoration: none;
-            transition: background 0.3s ease;
-            margin-bottom: 20px;
-        }
+.sidebar.active{
+left:0;
+}
 
-        .new-post-btn:hover {
-            background-color: #ff1493;
-        }
-    </style>
+.sidebar a{
+display:block;
+padding:14px 25px;
+color:#cbd5f5;
+text-decoration:none;
+}
+
+.sidebar a:hover{
+background:#1e293b;
+}
+
+.sidebar-bottom{
+position:absolute;
+bottom:20px;
+width:100%;
+}
+
+/* CONTENT */
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:50px 30px;
+}
+
+/* PROFILE HEADER */
+
+.profile-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:40px;
+margin-bottom:50px;
+flex-wrap:wrap;
+}
+
+.profile-name{
+font-size:32px;
+font-weight:bold;
+margin:5px 0;
+}
+
+.username{
+color:#94a3b8;
+}
+
+.bio{
+color:#cbd5f5;
+margin:10px 0;
+}
+
+.meta{
+color:#94a3b8;
+}
+
+.profile-image img{
+width:260px;
+border-radius:14px;
+box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* SECTION */
+
+.section{
+margin-top:60px;
+}
+
+.section h3{
+border-bottom:1px solid #1e293b;
+padding-bottom:10px;
+margin-bottom:30px;
+font-size:22px;
+}
+
+/* ABOUT CARD */
+
+.about-card{
+display:flex;
+gap:30px;
+align-items:center;
+background:#020617;
+padding:25px;
+border-radius:12px;
+border:1px solid #1e293b;
+flex-wrap:wrap;
+}
+
+.about-card img{
+width:220px;
+border-radius:10px;
+}
+
+.about-card p{
+line-height:1.7;
+color:#cbd5f5;
+}
+
+/* BLOG GRID */
+
+.blog-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+/* BLOG CARD */
+
+.blog-card{
+background:#020617;
+border-radius:12px;
+overflow:hidden;
+border:1px solid #1e293b;
+transition:0.3s;
+}
+
+.blog-card:hover{
+transform:translateY(-6px);
+box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+.blog-card img{
+width:100%;
+height:160px;
+object-fit:cover;
+}
+
+.blog-content{
+padding:18px;
+}
+
+.blog-title{
+font-size:18px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.blog-desc{
+color:#cbd5f5;
+margin-bottom:12px;
+line-height:1.5;
+}
+
+.blog-meta{
+color:#94a3b8;
+font-size:14px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.container{
+padding:30px 20px;
+}
+
+.navbar{
+padding:15px;
+}
+
+.profile-header{
+flex-direction:column;
+text-align:center;
+}
+
+.profile-image img{
+width:200px;
+}
+
+.about-card{
+flex-direction:column;
+text-align:center;
+}
+
+}
+
+</style>
+
 </head>
+
 <body>
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <h2>Sanika's Blog</h2>
-        <a href="/">Home</a>
-        <a href="/new">Create Post</a>
-        <a href="/about">About</a>
-        <a href="/contact">Contact</a>
-    </div>
 
-    <!-- Main content -->
-    <div class="main-content">
-        <h1>Welcome to Sanika's Blog App 🚀</h1>
-        <p>Here you can view your blog posts, create new posts, and manage content.</p>
+<!-- SIDEBAR -->
 
-        <a class="new-post-btn" href="/new">+ Create New Post</a>
+<div id="sidebar" class="sidebar">
 
-        <h2>All Posts</h2>
-        <div th:each="post : ${posts}" class="post">
-            <h3 th:text="${post.title}">Post Title</h3>
-            <p th:text="${post.content}">Post Content</p>
-        </div>
-    </div>
+<a th:href="@{/}">
+<i class="fa-solid fa-gauge"></i> Dashboard
+</a>
+
+<a th:href="@{/blogs}">
+<i class="fa-solid fa-newspaper"></i> Articles
+</a>
+
+<a th:href="@{/create}">
+<i class="fa-solid fa-pen"></i> Write Post
+</a>
+
+<a th:href="@{/saved}">
+<i class="fa-solid fa-bookmark"></i> Saved
+</a>
+
+<a th:href="@{/community}">
+<i class="fa-solid fa-users"></i> Community
+</a>
+
+<a th:href="@{/explore}">
+<i class="fa-solid fa-compass"></i> Explore
+</a>
+
+<div class="sidebar-bottom">
+
+<a th:href="@{/profile}">
+<i class="fa-solid fa-user"></i> Profile
+</a>
+
+<a th:href="@{/settings}">
+<i class="fa-solid fa-gear"></i> Settings
+</a>
+
+</div>
+
+</div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+
+<div class="logo" onclick="toggleSidebar()">
+<i class="fa-solid fa-bars"></i> DevOps Hub
+</div>
+
+<div class="nav-right">
+<a href="/login">Login</a>
+<a href="/signup" class="signup">Sign Up</a>
+</div>
+
+</div>
+
+<!-- PAGE CONTENT -->
+
+<div class="container">
+
+<!-- PROFILE HEADER -->
+
+<div class="profile-header">
+
+<div>
+
+<div class="username">@sanikashede</div>
+
+<div class="profile-name">
+Sanika Shede
+</div>
+
+<div class="bio">
+DevOps Engineer | AWS | Docker | Kubernetes | Terraform | CI/CD
+</div>
+
+<div class="meta">
+📍 Pune · Cloud & Automation Enthusiast
+</div>
+
+</div>
+
+<div class="profile-image">
+<img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31">
+</div>
+
+</div>
+
+<!-- ABOUT -->
+
+<div class="section">
+
+<h3>About</h3>
+
+<div class="about-card">
+
+<img src="https://images.unsplash.com/photo-1605379399642-870262d3d051">
+
+<p>
+DevOps engineer passionate about building scalable cloud systems using AWS, Docker,
+Kubernetes and Infrastructure as Code.
+
+I enjoy designing automated pipelines, cloud architectures and sharing
+real-world DevOps learnings that help engineers build reliable
+and scalable systems.
+</p>
+
+</div>
+
+</div>
+
+<!-- BLOGS -->
+
+<div class="section">
+
+<h3>Recently Published</h3>
+
+<div class="blog-grid">
+
+<div class="blog-card">
+
+<img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa">
+
+<div class="blog-content">
+
+<div class="blog-title">
+Deploying a 3-Tier Architecture on AWS
+</div>
+
+<div class="blog-desc">
+Step-by-step guide to deploying a scalable 3-tier web application
+using EC2, Load Balancer, VPC and Aurora database.
+</div>
+
+<div class="blog-meta">
+Mar 2026 · 3 min read
+</div>
+
+</div>
+
+</div>
+
+<div class="blog-card">
+
+<img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c">
+
+<div class="blog-content">
+
+<div class="blog-title">
+Building CI/CD Pipelines using Jenkins & GitHub Actions
+</div>
+
+<div class="blog-desc">
+Automating software delivery using Jenkins pipelines,
+GitHub Actions workflows and Docker containers.
+</div>
+
+<div class="blog-meta">
+Feb 2026 · 4 min read
+</div>
+
+</div>
+
+</div>
+
+<div class="blog-card">
+
+<img src="https://images.unsplash.com/photo-1593642532973-d31b6557fa68">
+
+<div class="blog-content">
+
+<div class="blog-title">
+Infrastructure as Code with Terraform
+</div>
+
+<div class="blog-desc">
+How Terraform helps manage AWS infrastructure efficiently
+using reusable modules and version-controlled configurations.
+</div>
+
+<div class="blog-meta">
+Jan 2026 · 2 min read
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function toggleSidebar(){
+let sidebar=document.getElementById("sidebar");
+sidebar.classList.toggle("active");
+}
+
+document.addEventListener("click",function(event){
+
+let sidebar=document.getElementById("sidebar");
+let logo=document.querySelector(".logo");
+
+if(!sidebar.contains(event.target) && !logo.contains(event.target)){
+sidebar.classList.remove("active");
+}
+
+});
+
+</script>
+
 </body>
 </html>
